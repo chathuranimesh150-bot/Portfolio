@@ -1,183 +1,562 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chathura Nimesh Kodithuwakku — Web Developer and Content Creator portfolio showcasing web projects, UI/UX design, SEO, and education.">
+    <title>Chathura Nimesh Kodithuwakku | Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <title>Chathura Nimesh Portfolio </title>
-	<link href="homelogo.jpeg" rel="icon">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#b74b4b',
+                            glow: '#ff4d4d',
+                            dark: '#000000',
+                            card: '#111111',
+                            surface: '#161616'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(183, 75, 75, 0.5);
+        }
+
+        .img-glow {
+            box-shadow: 0 0 30px rgba(183, 75, 75, 0.45);
+            transition: all 0.4s ease;
+        }
+
+        .img-glow:hover {
+            box-shadow: 0 0 50px rgba(255, 77, 77, 0.75);
+            transform: scale(1.03);
+        }
+
+       
+        .typing-cursor::after {
+            content: '|';
+            color: #b74b4b;
+            animation: blink 0.75s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+       
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #b74b4b;
+            box-shadow: 0 0 12px #b74b4b;
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <a href="#" class="logo" >Portfolio</a>
+<body class="antialiased selection:bg-[#b74b4b] selection:text-white">
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
+    
+    <header class="fixed top-0 left-0 w-full z-50 bg-black/85 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex justify-between items-center">
+            
+            <a href="#home" class="font-display text-2xl sm:text-3xl font-extrabold text-[#b74b4b] tracking-tight hover:scale-105 transition-transform">
+                Chathura<span class="text-white">.</span>
+            </a>
+
            
-        </nav>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-base font-medium text-white hover:text-[#b74b4b] border-b-2 border-[#b74b4b] pb-1 transition-all">Home</a>
+                <a href="#skills" class="nav-link text-base font-medium text-gray-300 hover:text-[#b74b4b] border-b-2 border-transparent hover:border-[#b74b4b] pb-1 transition-all">Skills</a>
+                <a href="#education" class="nav-link text-base font-medium text-gray-300 hover:text-[#b74b4b] border-b-2 border-transparent hover:border-[#b74b4b] pb-1 transition-all">Education</a>
+                <a href="#projects" class="nav-link text-base font-medium text-gray-300 hover:text-[#b74b4b] border-b-2 border-transparent hover:border-[#b74b4b] pb-1 transition-all">Projects</a>
+            </nav>
+
+           
+            <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-2xl text-white hover:text-[#b74b4b] focus:outline-none p-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111111] border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#home" class="mobile-nav-link block py-2 text-lg font-medium text-white hover:text-[#b74b4b]">Home</a>
+            <a href="#skills" class="mobile-nav-link block py-2 text-lg font-medium text-gray-300 hover:text-[#b74b4b]">Skills</a>
+            <a href="#education" class="mobile-nav-link block py-2 text-lg font-medium text-gray-300 hover:text-[#b74b4b]">Education</a>
+            <a href="#projects" class="mobile-nav-link block py-2 text-lg font-medium text-gray-300 hover:text-[#b74b4b]">Projects</a>
+        </div>
     </header>
-    <section class="home">
-        <div class="home-img">
-            <img src="homelogo.jpeg" alt="Chathura-Nimesh">
+
+    
+    <section id="home" class="min-h-screen pt-28 pb-16 px-6 sm:px-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+      
+        <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex-shrink-0">
+            <img src="homelogo.jpeg" 
+                 alt="Chathura Nimesh Kodithuwakku" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/600x600/161616/b74b4b?text=Chathura+Nimesh';"
+                 class="w-full h-full object-cover rounded-full border-4 border-[#b74b4b] img-glow">
         </div>
-        <div class="home-content">
-            <h1> Hi it's <span>Chathura </span></h1>
-            <h3 class="typing-text">I'm a <span></span></h3><br><br><br><br>
-            <p>As a developer and creator, I don't just write code—I solve problems, design intuitive interfaces, and share knowledge along the way. Explore my work and let's collaborate</p>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/chathura-nimesh-506016443?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://www.youtube.com/@ulive-s4e" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.facebook.com/share/1Kkkdsmohv/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.instagram.com/artistchathuranimesh?obrf=MWMwajdzNXNqaHdpaQ==" target="_blank"><i class="fa-brands fa-instagram"></i></a>
 
+      
+        <div class="text-center lg:text-left max-w-2xl space-y-5">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                Hi, it's <span class="text-[#b74b4b] text-glow">Chathura</span>
+            </h1>
+            <p class="text-sm sm:text-base uppercase tracking-widest text-gray-400 font-semibold">
+                Chathura Nimesh Kodithuwakku
+            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                I'm a <span id="typing-role" class="text-[#b74b4b] typing-cursor"></span>
+            </h3>
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed pt-1">
+                As a developer and creator, I don't just write code—I solve problems, design intuitive interfaces, and share knowledge along the way. Explore my work and let's collaborate.
+            </p>
 
+            
+            <div class="flex items-center justify-center lg:justify-start gap-4 pt-3">
+                <a href="https://www.linkedin.com/in/chathura-nimesh-506016443?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+                   target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                   class="w-12 h-12 rounded-full border-2 border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black hover:scale-110 hover:shadow-[0_0_20px_#b74b4b] flex items-center justify-center text-xl transition-all duration-300">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                
+            
+            <div class="pt-4">
+                <a href="#projects" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border-2 border-[#b74b4b] bg-transparent hover:bg-[#b74b4b] text-[#b74b4b] hover:text-black font-display font-semibold tracking-wider text-base hover:shadow-[0_0_25px_#b74b4b] transition-all duration-300">
+                    <span>Explore Work</span>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
             </div>
-            <a href="#" class="btn">Follow Me</a>
         </div>
-
     </section>
 
+   
+    <section id="skills" class="py-24 bg-[#111111] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-center mb-16">
+                My <span class="text-[#b74b4b]">Skills</span>
+            </h2>
 
-
-
-    <section class="skills" id="skills">
-    <h2 class="heading">My <span>Skills</span></h2>
-
-    <div class="skills-container">
-        <div class="skills-box">
-            <i class="fa-solid fa-code"></i>
-            <h3>Web Development</h3>
-            <p>Building responsive, fast, and secure websites using modern web technologies tailored to business needs.</p>
-            <a href="#" class="btn">Read More</a>
-        </div>
-
-        <div class="skills-box">
-            <i class="fa-solid fa-palette"></i>
-            <h3>Web & UI/UX Design</h3>
-            <p>Creating clean, intuitive, and visually engaging user interfaces that provide seamless digital experiences.</p>
-            <a href="#" class="btn">Read More</a>
-        </div>
-
-        <div class="skills-box">
-            <i class="fa-solid fa-gauge-high"></i>
-            <h3>SEO & Speed Optimization</h3>
-            <p>Optimizing web pages for higher search engine rankings, faster loading speeds, and better conversions.</p>
-            <a href="#" class="btn">Read More</a>
-        </div>
-
-        <div class="skills-box">
-            <i class="fa-solid fa-pen-nib"></i>
-            <h3>Content Creation</h3>
-            <p>Producing engaging tech content, tutorials, and scripts to build strong online brand presence.</p>
-            <a href="#" class="btn">Read More</a>
-        </div>
-    </div>
-</section>
-
-<section class="education" id="education">
-        <h2 class="heading">My <span>Education</span></h2>
-
-        <div class="education-row">
-            <div class="education-column">
-                <h3 class="title">Experience & Studies</h3>
-                <div class="education-box">
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="fa-solid fa-calendar"></i> 2025 - Present</div>
-                            <h3>Advanced Level Studies</h3>
-                            <p>Focused on Information and Communication Technology (ICT), website layouts, modern web architectures and went to Studies With Rajapaksa College Weeraketiya</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Skill 1 -->
+                <div class="bg-[#161616] border-2 border-transparent hover:border-[#b74b4b] rounded-3xl p-8 text-center flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(183,75,75,0.25)] transition-all duration-300">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#b74b4b]/10 text-[#b74b4b] flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-code"></i>
                         </div>
-                        <div class="content">
-                            <div class="year"><i class="fa-solid fa-calendar"></i> 2026</div>
-                            <h3>Python Programming Training</h3>
-                            <p>Completed programming exercises, assignments, and practical coding projects through the University of Moratuwa Open Learning Platform.</p>
-                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Web Development</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Building responsive, fast, and secure websites using modern web technologies tailored to real-world needs.
+                        </p>
+                    </div>
+                    <a href="#projects" class="inline-block px-6 py-2.5 rounded-full border border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black text-sm font-semibold transition-all">
+                        See Projects
+                    </a>
+                </div>
 
-                        <div class="content">
-                            <div class="year"><i class="fa-solid fa-calendar"></i> 2026</div>
-                            <h3>Full-Stack Web Developmet Training</h3>
-                            <p>Completed Web development exercises, assignments, and practical coding projects through the Southern Information Technology Education Center Matara.</p>
+                
+                <div class="bg-[#161616] border-2 border-transparent hover:border-[#b74b4b] rounded-3xl p-8 text-center flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(183,75,75,0.25)] transition-all duration-300">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#b74b4b]/10 text-[#b74b4b] flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-palette"></i>
                         </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Web & UI/UX Design</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Creating clean, intuitive, and visually engaging user interfaces that provide seamless digital experiences.
+                        </p>
+                    </div>
+                    <a href="#projects" class="inline-block px-6 py-2.5 rounded-full border border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black text-sm font-semibold transition-all">
+                        See Projects
+                    </a>
+                </div>
 
-                        <div class="content">
-                            <div class="year"><i class="fa-solid fa-calendar"></i> 2026</div>
-                            <h3>Spoken English Training(FOUNDATION LEVEL) </h3>
-                            <p>Learning Spoken English and Completed assignments through the University of International Business Studies Campus.</p>
+               
+                <div class="bg-[#161616] border-2 border-transparent hover:border-[#b74b4b] rounded-3xl p-8 text-center flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(183,75,75,0.25)] transition-all duration-300">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#b74b4b]/10 text-[#b74b4b] flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-gauge-high"></i>
                         </div>
+                        <h3 class="font-display text-xl font-bold mb-3">SEO & Speed Optimization</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Optimizing web pages for better search engine visibility, faster loading speeds, and smoother performance.
+                        </p>
+                    </div>
+                    <a href="#projects" class="inline-block px-6 py-2.5 rounded-full border border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black text-sm font-semibold transition-all">
+                        See Projects
+                    </a>
+                </div>
 
+                
+                <div class="bg-[#161616] border-2 border-transparent hover:border-[#b74b4b] rounded-3xl p-8 text-center flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(183,75,75,0.25)] transition-all duration-300">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#b74b4b]/10 text-[#b74b4b] flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Content Creation</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Producing engaging tech and lifestyle videos, tutorials, and scripts to grow online communities.
+                        </p>
+                    </div>
+                    <a href="#home" class="inline-block px-6 py-2.5 rounded-full border border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black text-sm font-semibold transition-all">
+                        Social Channels
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="education" class="py-24 bg-black border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6 sm:px-10">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-center mb-4">
+                My <span class="text-[#b74b4b]">Education</span>
+            </h2>
+            <p class="text-center text-gray-400 text-base sm:text-lg mb-16">Experience & Studies</p>
+
+            
+            <div class="relative border-l-2 border-[#b74b4b] ml-3 sm:ml-6 space-y-10">
+                
+               
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026 - Present</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Advanced Level Studies</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Focused on Information and Communication Technology (ICT), website layouts, and modern web architectures at Rajapaksa College, Weeraketiya.
+                        </p>
+                    </div>
+                </div>
+
+               
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Python Programming Training</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Completed programming exercises, assignments, and practical coding projects through the University of Moratuwa Open Learning Platform.
+                        </p>
+                    </div>
+                </div>
+
+                
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Full-Stack Web Development Training</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Completed web development exercises, assignments, and practical coding projects through the Southern Information Technology Education Center, Matara.
+                        </p>
+                    </div>
+                </div>
+
+            
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Front-End Web Development Training</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                           Completed programming exercises, assignments, and practical coding projects through the University of Moratuwa Open Learning Platform.
+
+
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2"> Web Design For Beginner Training</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                           Completed programming exercises, assignments, and practical coding projects through the University of Moratuwa Open Learning Platform.
+
+
+                        </p>
+                    </div>
+                </div>
+
+
+              
+                <div class="timeline-item relative pl-8 sm:pl-10">
+                    <div class="bg-[#161616] border border-white/10 hover:border-[#b74b4b] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_0_20px_rgba(183,75,75,0.2)]">
+                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#b74b4b] mb-2">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Spoken English Training (Foundation Level)</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Developed spoken English communication skills and completed coursework through the University of International Business Studies Campus.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="projects" class="py-24 bg-[#111111] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-center mb-16">
+                Latest <span class="text-[#b74b4b]">Projects</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+               
+                <div class="group bg-[#161616] border-2 border-white/5 hover:border-[#b74b4b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(183,75,75,0.25)]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#b74b4b]/15 text-[#b74b4b] flex items-center justify-center text-2xl mb-6 group-hover:bg-[#b74b4b] group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-3">Travel For Sri Lanka</h3>
+                        <p class="text-gray-400 text-base leading-relaxed mb-8">
+                            A complete travel guide website covering all 25 districts of Sri Lanka—featuring heritage sites, beaches, wildlife parks, and hill country destinations.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://travelforsrilanka.com/" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#b74b4b] hover:bg-[#ff4d4d] text-black font-display font-bold text-sm transition-all shadow-lg">
+                            <span>Live Preview</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                
+                <div class="group bg-[#161616] border-2 border-white/5 hover:border-[#b74b4b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(183,75,75,0.25)]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#b74b4b]/15 text-[#b74b4b] flex items-center justify-center text-2xl mb-6 group-hover:bg-[#b74b4b] group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-3">Bye-Study Hub</h3>
+                        <p class="text-gray-400 text-base leading-relaxed mb-8">
+                            An educational web platform designed to provide structured learning resources, study materials, and a clean user interface for students.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://byestudy-hub.github.io/Bye-Study/" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#b74b4b] hover:bg-[#ff4d4d] text-black font-display font-bold text-sm transition-all shadow-lg">
+                            <span>Live Preview</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+             
+                <div class="group bg-[#161616] border-2 border-white/5 hover:border-[#b74b4b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(183,75,75,0.25)]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#b74b4b]/15 text-[#b74b4b] flex items-center justify-center text-2xl mb-6 group-hover:bg-[#b74b4b] group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-baseball-bat-ball"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-3"> Cricket Guide Lesson</h3>
+                        <p class="text-gray-400 text-base leading-relaxed mb-8">
+                            An interactive sports guide website dedicated to Sri Lankan cricket, offering fans team insights, match details, and a responsive layout.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://chathuranimesh150-bot.github.io/Cricket-Guide-Lesson/" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#b74b4b] hover:bg-[#ff4d4d] text-black font-display font-bold text-sm transition-all shadow-lg">
+                            <span>Live Preview</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+              
+                <div class="group bg-[#161616] border-2 border-white/5 hover:border-[#b74b4b] rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(183,75,75,0.25)]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#b74b4b]/15 text-[#b74b4b] flex items-center justify-center text-2xl mb-6 group-hover:bg-[#b74b4b] group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-3">Personal Portfolio</h3>
+                        <p class="text-gray-400 text-base leading-relaxed mb-8">
+                            A responsive portfolio website built using HTML and CSS to showcase technical skills, education, social profiles, and live web projects.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="#home" 
+                           class="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-[#b74b4b] text-[#b74b4b] hover:bg-[#b74b4b] hover:text-black font-display font-bold text-sm transition-all">
+                            <span>Back to Top</span>
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-
-    <section class="projects" id="projects">
-        <h2 class="heading">Latest <span>Projects</span></h2>
-
-        <div class="projects-container">
-            
-            <div class="projects-box">
-                <div class="projects-info">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <h3>Bye-Study Hub</h3>
-                    <p>A specialized educational web platform designed to provide structured learning resources, study materials, and a clean user interface for students.</p>
-                    <a href="https://byestudy-hub.github.io/Bye-Study/" target="_blank" class="btn">Live Preview</a>
-                </div>
-            </div>
-
-            
-            <div class="projects-box">
-                <div class="projects-info">
-                    <i class="fa-solid fa-baseball-bat-ball"></i>
-                    <h3>Sri Lanka Cricket Guide</h3>
-                    <p>An interactive sports guide website dedicated to Sri Lankan cricket, offering fans up-to-date team insights, match details, and a dynamic layout.</p>
-                    <a href="https://chathuranimesh150-bot.github.io/Sri-Lanka-Cricket-Guide/" target="_blank" class="btn">Live Preview</a>
-                </div>
-            </div>
-
-           
-            <div class="projects-box">
-                <div class="projects-info">
-                    <i class="fa-solid fa-code"></i>
-                    <h3>Personal Portfolio</h3>
-                    <p>A modern, responsive dark-themed portfolio website built using HTML and CSS to showcase technical skills, professional services, and live projects.</p>
-                    <a href="#" class="btn">View Details</a>
-                </div>
-            </div>
+    
+    <footer class="py-8 bg-black border-t border-white/10 text-center text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <p>&copy; <span id="current-year"></span>  <span class="text-white font-semibold"> Chathura Nimesh Kodithuwakku</span>. All Rights Reserved.</p>
         </div>
-    </section>
+    </footer>
 
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#161616] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-[#b74b4b] flex items-center gap-3">
+            <i class="fa-solid fa-shield-halved text-[#b74b4b] text-lg"></i>
+            <span id="toast-msg" class="text-sm font-medium">Right-click is disabled on this site!</span>
+        </div>
+    </div>
 
+  
     <script>
-    
-    document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-        alert("Right-click is disabled on this site!");  
-    });
+      
+        document.getElementById('current-year').textContent = new Date().getFullYear();
 
     
-    document.addEventListener('keydown', function (e) {
-        
-        if (e.key === 'F12') {
-            e.preventDefault();
+        const roles = [
+            "Web Developer",
+            "UI/UX Designer",
+            "Content Creator",
+            "SEO Specialist"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-role');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 60 : 110;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+      
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-white', 'border-[#b74b4b]');
+                link.classList.add('text-gray-300', 'border-transparent');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-white', 'border-[#b74b4b]');
+                    link.classList.remove('text-gray-300', 'border-transparent');
+                }
+            });
+        });
+
+       
+        let toastTimeout;
+        function showNotification(text) {
+            const toast = document.getElementById('custom-toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = text;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
         }
 
-        if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+      
+        document.addEventListener('contextmenu', function (e) {
             e.preventDefault();
-        }
-        
-        if (e.ctrlKey && e.key === 'U') {
-            e.preventDefault();
-        }
-    });
-</script>
+            showNotification("Right-click is disabled on this site!");
+        });
 
-
-
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'F12') {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.key.toUpperCase() === 'U') {
+                e.preventDefault();
+            }
+        });
+    </script>
 </body>
 </html>
